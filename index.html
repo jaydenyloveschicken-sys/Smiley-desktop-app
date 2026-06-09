@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Best Practices -->
+    <title>Smiley OS :) - The Happiest Desktop in the World</title>
+    <meta name="description" content="An interactive web-based desktop operating system themed around happiness, yellow styling, and smiley faces. Features games, a browser, and wallpapers.">
+    <meta name="keywords" content="smiley, desktop, operating system, minesweeper, wordle, wallpaper, browser, web app">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Top Menu Bar Styling */
+        #menu-bar {
+            height: 28px;
+            background: rgba(255, 253, 240, 0.4);
+            border-bottom: 1px solid rgba(255, 214, 10, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            z-index: 10000;
+            color: var(--text-primary);
+        }
+
+        .menu-left, .menu-right {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .menu-item {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .menu-item:hover {
+            color: var(--yellow-dark);
+        }
+
+        .system-logo {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--yellow-dark);
+        }
+        
+        /* Dark Theme adjustments for Menu Bar */
+        .wp-dark-smiley ~ #menu-bar,
+        .wp-neon-grin ~ #menu-bar {
+            background: rgba(10, 9, 5, 0.4);
+            border-bottom-color: rgba(255, 214, 10, 0.1);
+            color: var(--text-inverse);
+        }
+
+        /* Screen Wrapper */
+        #screen-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="wp-sunny-glow">
+
+    <div id="screen-wrapper">
+        <!-- SEO Semantic Heading -->
+        <h1 style="display: none;">Smiley OS :)</h1>
+
+        <!-- Top Status/Menu Bar -->
+        <div id="menu-bar">
+            <div class="menu-left">
+                <span class="menu-item system-logo">:)</span>
+                <span class="menu-item" style="font-weight: 700;">SmileyOS</span>
+                <span class="menu-item">File</span>
+                <span class="menu-item">View</span>
+                <span class="menu-item">Special</span>
+                <span class="menu-item">Help</span>
+            </div>
+            
+            <div class="menu-right">
+                <span class="menu-item">📶</span>
+                <span class="menu-item">🔋 100%</span>
+                <span class="menu-item" id="menu-clock">00:00 AM</span>
+            </div>
+        </div>
+
+        <!-- Desktop Grid with Icons -->
+        <div id="desktop">
+            <div class="desktop-icon" id="icon-browser">
+                <span class="desktop-icon-img">🌐</span>
+                <span class="desktop-icon-label">GrinBrowser</span>
+            </div>
+            <div class="desktop-icon" id="icon-minesweeper">
+                <span class="desktop-icon-img">💣</span>
+                <span class="desktop-icon-label">Minesweeper</span>
+            </div>
+            <div class="desktop-icon" id="icon-wordle">
+                <span class="desktop-icon-img">🔠</span>
+                <span class="desktop-icon-label">SmileWordle</span>
+            </div>
+            <div class="desktop-icon" id="icon-dictionary">
+                <span class="desktop-icon-img">📖</span>
+                <span class="desktop-icon-label">GrinDictionary</span>
+            </div>
+            <div class="desktop-icon" id="icon-wallpapers">
+                <span class="desktop-icon-img">🎨</span>
+                <span class="desktop-icon-label">Wallpapers</span>
+            </div>
+        </div>
+
+        <!-- Dock at the Bottom -->
+        <div id="dock-container">
+            <div id="dock">
+                <div class="dock-item" id="dock-browser" data-app="browser">
+                    🌐
+                    <span class="dock-tooltip">GrinBrowser</span>
+                </div>
+                <div class="dock-item" id="dock-minesweeper" data-app="minesweeper">
+                    💣
+                    <span class="dock-tooltip">Minesweeper</span>
+                </div>
+                <div class="dock-item" id="dock-wordle" data-app="wordle">
+                    🔠
+                    <span class="dock-tooltip">SmileWordle</span>
+                </div>
+                <div class="dock-item" id="dock-dictionary" data-app="dictionary">
+                    📖
+                    <span class="dock-tooltip">GrinDictionary</span>
+                </div>
+                <div class="dock-item" id="dock-wallpapers" data-app="wallpapers">
+                    🎨
+                    <span class="dock-tooltip">Wallpapers</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="desktop.js"></script>
+    <script src="apps/browser.js"></script>
+    <script src="apps/minesweeper.js"></script>
+    <script src="apps/wordle.js"></script>
+    <script src="apps/dictionary.js"></script>
+    <script src="apps/wallpapers.js"></script>
+    
+    <script>
+        // Start the Clock in the Menu Bar
+        function updateClock() {
+            const clockEl = document.getElementById('menu-clock');
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // output '12' instead of '0'
+            clockEl.textContent = `${hours}:${minutes} ${ampm}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

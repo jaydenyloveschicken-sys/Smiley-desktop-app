@@ -204,6 +204,16 @@ const Desktop = {
         win.element.style.opacity = '0';
         
         setTimeout(() => {
+            // Call clean-up hook for the app if defined
+            const bodyEl = document.getElementById(`body-${appId}`);
+            if (bodyEl && bodyEl.dataset.cleanup) {
+                try {
+                    bodyEl.dataset.cleanup();
+                } catch (e) {
+                    console.error("Error running app cleanup:", e);
+                }
+            }
+
             win.element.remove();
             delete this.windows[appId];
             

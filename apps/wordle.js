@@ -15,6 +15,7 @@ window.SmileyApps.wordle = {
         this.guesses = [];
         this.currentGuess = "";
         this.gameOver = false;
+        this.isAnimating = false;
 
         container.innerHTML = `
             <style>
@@ -208,7 +209,13 @@ window.SmileyApps.wordle = {
 
         // Physical Keyboard Listener
         const onKeyDown = (e) => {
-            if (this.gameOver) return;
+            // Self-cleanup if container is removed from DOM
+            if (!document.body.contains(container)) {
+                document.removeEventListener('keydown', onKeyDown);
+                return;
+            }
+
+            if (this.gameOver || this.isAnimating) return;
 
             // Make sure the active window is the Wordle window
             const activeWin = document.querySelector('.window.active');
@@ -234,6 +241,7 @@ window.SmileyApps.wordle = {
     },
 
     handleInput(key, container) {
+        if (this.gameOver || this.isAnimating || this.guesses.length >= this.maxGuesses) return;
         const msgEl = container.querySelector('#wdMsg');
 
         if (key === 'Enter') {
@@ -274,6 +282,7 @@ window.SmileyApps.wordle = {
     },
 
     submitGuess(container) {
+        this.isAnimating = true;
         const guess = this.currentGuess;
         this.guesses.push(guess);
         this.currentGuess = "";
@@ -318,6 +327,7 @@ window.SmileyApps.wordle = {
 
         // Check Win/Loss states
         setTimeout(() => {
+            this.isAnimating = false;
             if (guess === secret) {
                 this.gameOver = true;
                 msgEl.textContent = '🎉 You guessed it! Stay happy! 😊';

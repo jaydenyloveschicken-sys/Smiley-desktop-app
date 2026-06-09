@@ -55,7 +55,8 @@ const Desktop = {
             wordle: { title: "SmileWordle", icon: "🔠", width: 420, height: 560 },
             dictionary: { title: "GrinDictionary", icon: "📖", width: 400, height: 450 },
             wallpapers: { title: "Wallpapers", icon: "🎨", width: 500, height: 360 },
-            ai: { title: "SmileAI", icon: "🤖", width: 420, height: 500 }
+            ai: { title: "SmileAI", icon: "🤖", width: 420, height: 500 },
+            draw: { title: "SmileDraw", icon: "🖌️", width: 550, height: 480 }
         };
         return configs[appId];
     },

@@ -54,7 +54,8 @@ const Desktop = {
             minesweeper: { title: "Minesweeper", icon: "💣", width: 380, height: 490 },
             wordle: { title: "SmileWordle", icon: "🔠", width: 420, height: 560 },
             dictionary: { title: "GrinDictionary", icon: "📖", width: 400, height: 450 },
-            wallpapers: { title: "Wallpapers", icon: "🎨", width: 500, height: 360 }
+            wallpapers: { title: "Wallpapers", icon: "🎨", width: 500, height: 360 },
+            ai: { title: "SmileAI", icon: "🤖", width: 420, height: 500 }
         };
         return configs[appId];
     },
